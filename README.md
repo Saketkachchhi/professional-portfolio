@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Professional Portfolio — Saket Kachchhi
 
-## Getting Started
+A single-page portfolio site built with Next.js, showcasing projects at the intersection of technical engineering and business strategy — data analytics, operations research, and applied AI.
 
-First, run the development server:
+**Live site:** _deployed on Vercel — add your production URL here_
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Overview
+
+The site is one scrolling page (`app/page.tsx`) with four sections: an asymmetric Hero, a "Bento Box" grid About section, a filterable Portfolio grid, and Contact. Every project shown in the Portfolio section is authored as a standalone Markdown file and rendered dynamically — no hardcoded project data anywhere in the UI.
+
+## Features
+
+- **Asymmetric Hero** — headline with a subtle gradient accent, headshot in a rounded "squircle" frame, primary/secondary CTAs (View My Work, Download Resume).
+- **Bento Box About grid** — CSS Grid layout with interactive hover states, covering narrative, academics, leadership roles, tech stack, and location.
+- **Markdown-driven Portfolio engine** — drop a `.md` file in `content/projects/`, it appears in the grid automatically, no code changes required.
+- **Filterable project grid** — filter by track: All, Healthcare, Supply Chain & Logistics, FinTech & Retail, Sports & EdTech.
+- **Deep-dive modal** — click any project card to open a modal rendering the full case study body (Markdown, including GFM tables) via `react-markdown`, plus tech-stack tags and a "View Project on GitHub" link.
+- **Sticky navbar & footer** — resume download, email, LinkedIn, and GitHub links throughout.
+- **Minimalist corporate design system** — white background, light-gray dividers, navy accent, fully responsive.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS v4 |
+| Content parsing | `gray-matter` (Markdown frontmatter) |
+| Case-study rendering | `react-markdown` + `remark-gfm` |
+| Deployment | Vercel |
+
+## Project Structure
+
+```
+app/
+├── page.tsx                 # Hero, About (Bento grid), Portfolio, Contact
+├── layout.tsx                # Root layout, fonts, Navbar/Footer
+└── components/
+    ├── Navbar.tsx
+    ├── Footer.tsx
+    ├── Portfolio.tsx         # Filter state + grid
+    ├── ProjectCard.tsx       # Card w/ cover image or gradient fallback
+    └── ProjectModal.tsx      # Deep-dive modal w/ Markdown rendering
+
+content/
+└── projects/*.md             # One file per project (frontmatter + case study)
+
+lib/
+├── projects.ts                # Reads & parses content/projects/*.md
+└── project-tracks.ts          # Shared Track type + constants
+
+public/
+├── resume.pdf
+├── headshot.jpg
+└── ...                        # logos, cover images
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding a New Project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a new file in `content/projects/` with this frontmatter schema:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```markdown
+---
+title: "Project Title"
+track: "Healthcare" | "Supply Chain & Logistics" | "FinTech & Retail" | "Sports & EdTech"
+techStack: ["Python", "..."]
+summary: "One-sentence summary shown on the card."
+githubUrl: "https://github.com/your-username/your-repo"
+coverImage: "https://images.unsplash.com/photo-..."   # optional — omit for a navy gradient fallback
+---
 
-## Learn More
+## The Core Problem
 
-To learn more about Next.js, take a look at the following resources:
+...
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architectural Solution
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+...
 
-## Deploy on Vercel
+## Measurable Business Impact
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+...
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project appears in the Portfolio grid automatically on next build/refresh — no other code changes needed.
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). No environment variables are required.
+
+## Deployment
+
+This project has no server-side secrets or environment variables, so it deploys to Vercel with zero configuration — connect the GitHub repo and deploy.
