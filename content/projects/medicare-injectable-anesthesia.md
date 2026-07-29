@@ -12,25 +12,24 @@ coverImage: "https://images.unsplash.com/photo-1611690827904-0ebe4fe34bd8?q=80&w
 A pharmaceutical brand launched a variant product to absorb a competitor's declining market share. Three years of Medicare claims data proved the strategy had failed.
 
 - **J2250** (the variant brand) fell from **10.0% to 5.4%** claims share while the actual winner, **J3010**, grew from **14.3% to 28.8%**.
-- **J2250** and its intended target, **J1885**, aren't even in the same drug class (benzodiazepine vs. NSAID), so the cannibalization thesis was never clinically valid.
-- **58% of J2250 patients** were also being treated with **J3010**, meaning the competitor wasn't just winning new patients. It was already treating the existing base.
+- **J2250** and its intended target, **J1885**, aren't even in the same drug class, so the underlying growth strategy was never clinically valid.
+- **58% of J2250's patients** were already being treated with **J3010**, showing the competitor wasn't just winning new business. It was displacing the existing base.
 
 ## Architectural Solution
 
-- Built a single, reproducible **Python notebook** (22 code cells, 48 markdown cells) using **pandas** and **matplotlib**.
-- Verified data integrity with inline assertions: a row-count check (**28,368 rows**) and an out-of-window exclusion check (**17 records** dropped).
-- Attributed brands at the claim-line level (`clm_line_hcpcs_cd`), not claim-ID level, to avoid double-counting multi-product encounters.
-- Standardized HCP identity on the 10-digit NPI and zero-padded ZIP codes to preserve leading zeros.
-- Built three custom analytical frameworks beyond the required charts:
-  - **Cohort switcher transition matrices**: tracked patient-level brand switching from 2016 to 2018.
-  - **HCP behavioral segmentation**: bucketed prescribers into Disease-Aware, Trialist, Rising Star, and High-Volume tiers by claim volume.
-  - **Territory-level displacement matrix**: plotted year-over-year claim change across **22 territories** to isolate critical-decline markets.
-- Completed as a BIA-810 course project at Stevens Institute of Technology. **Saket Kachchhi** served as Project Lead, with **Aneesh Vishnu** (Strategy Lead), **Nikhil Sonawane** (Execution Lead), **William Reccoppa** (Lead Analyst), and **Aditya Patel** (Market Research Lead).
+- **Engineered** a reproducible analytics workflow in **Python** (pandas, matplotlib) to transform three years of raw Medicare claims into a decision-ready market intelligence model.
+- **Validated** data integrity end-to-end through automated quality checks, ensuring the underlying dataset (**28,368 records**) was audit-ready before any strategic conclusion was drawn.
+- **Designed** a claims-attribution methodology at the individual prescription level to prevent overstating brand performance, standardizing prescriber and geographic identifiers for accurate territory-level analysis.
+- **Developed** three proprietary analytical frameworks to move beyond surface-level market share reporting:
+  - **Patient Migration Analysis**: traced individual treatment histories to reveal true competitive switching behavior.
+  - **Prescriber Segmentation Model**: tiered the physician base by engagement depth to separate an acquisition problem from a retention problem.
+  - **Territory Performance Matrix**: benchmarked regional results to isolate the highest-priority markets for intervention.
+- **Led** the analysis as Project Lead, directing a five-person team including a Strategy Lead, an Execution Lead, a Lead Analyst, and a Market Research Lead, as part of a graduate Healthcare Data & Analytics program at Stevens Institute of Technology.
 
 ## Measurable Business Impact
 
-- **Writer retention crisis identified**: only **46.4%** of J2250 prescribers stayed active year over year, versus 94.5%+ for the leading competitor.
-- **Sized recovery playbook**: re-engaging lapsed writers and converting Trialists to Rising Stars projected **+290 to +370 incremental claims per year**.
-- **Zero-cost revenue lift**: converting 20% of Trialists alone was sized at **+170 claims** and roughly **$7K** in direct revenue uplift, at zero acquisition spend.
-- **4 emergency territories flagged**: St. Louis, Phoenix, LA-San Diego, and New York each lost over half their volume in a single year.
-- **Reframed the leadership narrative**: J3010 had already overtaken J1885 in Medicare-paid revenue share (**44.4% vs. 41.6%**), even while still trailing in claim count.
+- **Identified a writer-retention crisis**: only **46.4%** of prescribers stayed active year over year, versus 94.5%+ for the leading competitor.
+- **Quantified a recovery playbook** projecting **+290 to +370 incremental claims per year** by re-engaging lapsed prescribers and deepening engagement among existing ones.
+- **Sized a zero-cost revenue lever**: converting a subset of low-engagement prescribers to moderate engagement alone was valued at **+170 claims** and roughly **$7K** in direct revenue uplift, with no new acquisition spend.
+- **Flagged four emergency markets** (St. Louis, Phoenix, LA-San Diego, and New York) that each lost more than half their volume in a single year, prioritizing them for immediate commercial intervention.
+- **Reframed the leadership narrative** by revealing the competitor had already overtaken the incumbent brand in Medicare-paid revenue share (**44.4% vs. 41.6%**), even while trailing in claim count.

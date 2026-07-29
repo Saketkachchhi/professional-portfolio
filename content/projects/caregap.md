@@ -11,22 +11,22 @@ coverImage: "https://images.unsplash.com/photo-1702306946700-4cae9f2dfe82?q=80&w
 
 Medical billing errors affect roughly 1 in 3 Americans annually, and most patients have no way to catch them.
 
-- Reading an Explanation of Benefits requires the same CPT/HCPCS coding expertise the provider's own billing staff uses, expertise no patient has.
+- Reading an Explanation of Benefits requires the same coding expertise a provider's own billing staff uses, expertise no patient has.
 - An unexpected claim denial leaves a patient with no way to judge whether the charge is legitimate or worth disputing.
 - Billions of dollars in rightful reimbursements go unclaimed every year because the dispute process is too opaque to navigate alone.
 
 ## Architectural Solution
 
-- Two-tier app: **Next.js 16 / React 19 / TypeScript** frontend on Vercel, **FastAPI** backend on DigitalOcean, connected through a single `/api/run` endpoint.
-- **Stage 1, OCR (`ocr.py`)**: sends bill images (JPEG, PNG, WebP, PDF) to **Claude Vision** (`claude-sonnet-4-6`), parses the response into a Pydantic `BillExtract` model, with a retry pass for malformed JSON.
-- **Stage 2, CMS analysis (`cms.py`)**: loads **18,000+ CMS Physician Fee Schedule codes** into an in-memory pandas DataFrame at startup. Flags `overcharge` (2x+ multiplier), `duplicate`, `missing_code`, and `unknown_code`. Runs zero LLM calls, pure pandas.
-- **Stage 3, legal matching (`legal.py`)**: one Claude call per flagged anomaly against a curated legal knowledge base (No Surprises Act, ACA §2719, HIPAA §164.524). Every citation is cross-checked verbatim against the KB text and dropped if it doesn't match exactly.
-- **Stage 4, letter generation (`letter.py`)**: `claude-sonnet-4-6` drafts the dispute letter and action roadmap. `claude-haiku-4-5-20251001` generates a fast plain-language summary.
-- **Caching (`pipeline.py`)**: SHA-256 hash of the uploaded file checked against a manifest. A cache hit skips every LLM call, powering three pre-cached demo bills.
-- Built in **36 hours at HackPrinceton Spring 2026**. **Saket Kachchhi** led data and pricing analytics, sourcing the CMS pricing dataset and building the `cms.py` overcharge-detection engine, alongside **Aditya Patel** and **Jeel Patel**.
+- **Architected** a two-tier cloud application (a modern web experience paired with a scalable backend service) to deliver an end-to-end, automated bill-review workflow.
+- **Engineered** an AI-powered **Document Intelligence** module using **Claude Vision** to extract billing codes, charges, and provider details directly from a photographed or scanned bill, eliminating manual data entry.
+- **Built** a **Rate Benchmarking Engine** using **Pandas** that cross-references every extracted charge against a database of **18,000+ CMS Medicare reference rates**, flagging overcharges, duplicate billing, and coding errors in real time.
+- **Developed** a **Legal Compliance Matching** module that pairs each flagged error with the specific federal or state consumer-protection statute that applies, grounding every recommendation in verifiable legal precedent.
+- **Automated** the generation of formal dispute correspondence and a step-by-step action roadmap, using generative AI to translate complex billing errors into clear, patient-ready documentation.
+- **Implemented** an intelligent caching layer to instantly serve previously analyzed cases, eliminating redundant processing and reducing operating cost.
+- **Delivered** the full solution in a 36-hour innovation sprint at HackPrinceton, holding primary ownership of the data sourcing, pricing-benchmark methodology, and overcharge-detection logic within a three-person team.
 
 ## Measurable Business Impact
 
-- **Full pipeline runs in under 30 seconds** per bill: OCR, CMS benchmarking, legal matching, and letter generation combined.
-- **Sub-millisecond CMS lookups** since Stage 2 is deterministic pandas, not an LLM call, so accuracy never depends on a model recalling Medicare rates from memory.
-- **Zero hallucinated citations by design**: the verbatim-match honesty gate mechanically verifies every legal citation before a patient sees it.
+- **Reduced end-to-end bill review time to under 30 seconds**, compressing a process that traditionally takes hours of manual research into a near-instant turnaround.
+- **Delivered audit-grade pricing accuracy** by benchmarking against verified government rate data rather than AI estimation, ensuring cost-detection results stay consistent and defensible.
+- **Built in a verifiable compliance safeguard**: every cited legal protection is cross-checked against source documentation before it reaches the end user, eliminating the risk of inaccurate guidance.

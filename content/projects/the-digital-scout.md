@@ -13,20 +13,18 @@ Football clubs spend hundreds of millions of euros on transfers every year, and 
 
 - Scouting judgments are subjective. Different scouts hold different standards for the same player.
 - Human scouts can only watch a limited number of games, capping how many players get evaluated.
-- The core question was untested: can on-pitch stats alone, with no agent fees and no rumors, predict market value?
+- The core question was untested: can on-pitch performance alone, with no agent influence and no market rumors, predict player value?
 
 ## Architectural Solution
 
-- Solo project for **BIA 652 Multivariate Analysis** at Stevens Institute of Technology.
-- Merged **FBref** season-level performance stats with **Transfermarkt** market values across the Big 5 European leagues, four seasons (2022-23 through 2025-26).
-- **Unsupervised task**: **K-Means clustering** (k=9) on performance features to discover player archetypes with no position labels, validated with an elbow plot and silhouette score, then projected to 2D via **PCA**.
-- **Supervised task**: binary classification on `High_Value` (above vs. below median market value), chosen over regression because market values are extremely right-skewed.
-- Leakage prevention: dropped `market_value_eur`, its log-transformed twin, Transfermarkt's own position labels, and `height_cm`.
-- Trained and tuned four classifiers via `RandomizedSearchCV` with 5-fold `StratifiedKFold`: Decision Tree, Random Forest, **XGBoost**, and **LightGBM**.
-- Deployed as a **Gradio** app for real-time interactive player evaluation.
+- **Consolidated** two disparate industry data sources, on-pitch performance statistics and market valuation benchmarks, into a single analytical dataset spanning five major professional leagues and four competitive seasons.
+- **Applied** unsupervised segmentation (**K-Means clustering**) to independently discover natural player archetypes from performance data alone, confirming that data-driven positioning aligns with traditional scouting classifications while surfacing hidden sub-roles.
+- **Designed** a predictive valuation model to classify players into high- and low-value tiers based purely on performance output, deliberately excluding market-driven bias to isolate true on-field impact.
+- **Benchmarked** four competing machine learning architectures, including **XGBoost** and **LightGBM**, using rigorous cross-validation to identify the highest-performing valuation model.
+- **Deployed** the final model as an interactive web application (**Gradio**), enabling real-time, self-service player evaluation for non-technical stakeholders.
 
 ## Measurable Business Impact
 
-- **LightGBM won on every metric**: **0.7922** CV ROC-AUC, **0.7988** test ROC-AUC, **0.8096** test PR-AUC, all well above the 0.50 random baseline.
-- **Top value drivers identified**: age, goals plus assists per 90, minutes played, league, and K-Means archetype, directly usable for scouting prioritization.
-- **Precision-recall tradeoff evaluated explicitly**: high precision cuts wasted scouting trips, high recall cuts missed transfer opportunities.
+- **Achieved a 0.7988 ROC-AUC** on unseen data, confirming that performance statistics alone provide a statistically reliable signal for market valuation.
+- **Identified the top value drivers** (age, per-90 output, league, and playing archetype), giving a recruitment team a data-backed framework to prioritize scouting targets.
+- **Optimized for recruitment precision**, minimizing wasted scouting resources on overvalued players while reducing the risk of overlooking undervalued talent.

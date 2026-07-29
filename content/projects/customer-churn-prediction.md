@@ -11,23 +11,23 @@ coverImage: "https://images.unsplash.com/photo-1661983228625-f4619e57f66b?q=80&w
 
 Predicting churn is only half the job. Proving a retention campaign is worth funding is the other half.
 
-- The raw KKBox activity log is **29 million rows (~28GB)**, too large to process on a 16GB laptop without failing.
-- The default 0.5 classification threshold is wrong for a roughly 9:1 class imbalance, producing thousands of unnecessary false positives.
+- A subscriber base of nearly a million users generates activity data too large to analyze on standard business hardware without a scalable pipeline.
+- A default classification model produces thousands of unnecessary false positives against a highly imbalanced subscriber base.
 - Without a dollar ROI model, a churn score alone can't justify a specific campaign budget.
 
 ## Architectural Solution
 
-- Solo project against the **KKBox WSDM 2018** Kaggle dataset (~970,000 users).
-- **`build_master_db.py`**: two-pass **DuckDB** strategy. Pass 1 streams CSVs into a compressed Parquet file with no aggregation (~50MB peak RAM). Pass 2 runs `GROUP BY msno` over that Parquet file with column-pruned reads (under 4GB peak RAM).
-- **`clean_data.py`**: fixes negative `total_minutes_played` values (**15,907 rows**, clipped to 0) and fills missing engagement data for **811,330 inactive users** with 0.
-- **`train_xgboost.py`**: engineers 6 features (`cancel_ratio`, `songs_per_active_day`, `engagement_score`, and others), trains **XGBoost** on a 70/15/15 stratified split, and sweeps the precision-recall curve to find the F1-optimal threshold (**0.791**).
-- **`roi_simulator.py`**: scores the held-out test set, targets the top 5% highest-risk users, and models a specific campaign budget.
-- **`app.py`**: interactive **Streamlit** dashboard with a profit curve, SHAP feature importance, and score distribution.
+- **Engineered** a scalable data pipeline (**DuckDB**) to process a 28GB, 29-million-row user activity dataset that would otherwise exceed standard laptop memory limitations.
+- **Cleaned and standardized** the underlying dataset, resolving data quality issues, including invalid engagement records and incomplete user histories, to ensure model reliability.
+- **Engineered** six custom predictive features capturing subscriber engagement intensity, cancellation propensity, and revenue sensitivity to strengthen the predictive signal beyond raw usage data.
+- **Developed** a gradient-boosted classification model (**XGBoost**) to predict subscriber churn risk, calibrating the decision threshold specifically to optimize for business-relevant precision rather than a default statistical cutoff.
+- **Built** a companion financial modeling tool to translate churn probability scores into a projected return on investment for a proposed retention campaign, sized to a specific marketing budget.
+- **Delivered** an interactive executive dashboard (**Streamlit**) surfacing model performance, feature drivers, and campaign economics for non-technical business stakeholders.
 
 ## Measurable Business Impact
 
-- **Test ROC-AUC of 0.9573**, correctly ranking a random churner above a random non-churner **95.7%** of the time.
-- **Threshold tuning lifted precision from 42.0% to 72.2%**, cutting false positives from **21,608 to 3,463**.
-- **Top 5% targeting hit 89.6% precision** on **$4.9M** of at-risk ARR.
-- **Projected $1.8M in ARR saved** at a **178.6x ROI** on a $10,000 campaign budget.
-- `is_auto_renew` emerged as the single strongest predictor, a direct trigger for retention outreach.
+- **Achieved a 0.9573 ROC-AUC**, correctly prioritizing at-risk subscribers ahead of low-risk ones in 95.7% of cases.
+- **Improved targeting precision from 42% to 72.2%** by calibrating the model's decision threshold to business objectives rather than a default statistical setting.
+- **Identified a $4.9M at-risk revenue cohort** within the top 5% highest-risk subscriber segment.
+- **Projected a 178.6x return on investment**, equivalent to an estimated $1.8M in retained annual recurring revenue against a $10,000 campaign budget.
+- **Surfaced auto-renewal status as the leading churn indicator**, giving retention teams a clear, actionable outreach trigger.

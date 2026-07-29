@@ -2,7 +2,7 @@
 title: "AIESEC B2B Lead Generation & Conversion Funnel Tracker"
 track: "FinTech & Retail"
 techStack: ["SQL", "SQLite", "Python", "Streamlit", "Plotly"]
-summary: "A pure-SQL lead-scoring and funnel-analytics platform modeling Saket's own AIESEC Business Development Manager workflow, computing stage-to-stage conversion and a channel-aware lead score entirely in SQL views with zero business logic in the application layer."
+summary: "A pure-SQL lead-scoring and funnel-analytics platform modeling a real-world Business Development Manager workflow, computing stage-to-stage conversion and a channel-aware lead score entirely in SQL views with zero business logic in the application layer."
 githubUrl: "https://github.com/Saketkachchhi/lead-generation-conversion-tracker"
 coverImage: "https://images.unsplash.com/photo-1758873268998-2f77c2d38862?q=80&w=800&auto=format&fit=crop"
 ---
@@ -13,20 +13,17 @@ Tracking a B2B lead from first contact to signed partnership outgrows a spreadsh
 
 - No way to see which leads deserve attention today versus tomorrow once volume rises.
 - Spreadsheets can't reliably compute stage-to-stage conversion or a channel-aware lead score at scale.
-- This project models the real pipeline **Saket** managed as a Business Development Manager sourcing companies for **AIESEC**'s Global Talent and Global Volunteer programs.
+- This project models a real corporate-partnership pipeline for AIESEC, a global talent and volunteer placement organization, built from direct Business Development Manager experience.
 
 ## Architectural Solution
 
-- Solo project, built SQL-first: `app.py` never computes a conversion rate or lead score in Python. It only queries views.
-- **`schema.sql`**: normalized around 3 tables: `leads`, `funnel_stages` (Contacted, Meeting, Proposal, Converted), and `lead_interactions` as an append-only event log.
-- **`analysis.sql`** defines two views carrying all business logic:
-  - `vw_funnel_dropoff`: uses `LAG()` and `FIRST_VALUE()` window functions to compute stage-to-stage and overall conversion in one pass.
-  - `vw_lead_scoring`: applies a **1.5x score multiplier**, capped at 100, to Referral or Event leads that have progressed past initial contact.
-- **`data_gen.py`**: generates 1,000 realistic leads using only the Python standard library, no pandas.
-- **Streamlit + Plotly** dashboard reproduces the view logic locally so sidebar filters stay consistent across the funnel chart, conversion line chart, and lead table.
+- **Designed** a normalized relational data model to structure the full lead lifecycle, from initial contact through signed partnership, capturing every stage transition as a permanent, auditable record.
+- **Engineered** a SQL-native analytics layer, embedding all conversion-rate and lead-scoring logic directly into the database rather than the application code, keeping business rules consistent and independently testable.
+- **Developed** a dynamic lead-scoring methodology that weights leads by acquisition channel and pipeline progression, prioritizing high-intent prospects such as referrals and event contacts over cold outreach.
+- **Built** an interactive analytics dashboard (**Streamlit**, **Plotly**) visualizing funnel drop-off, conversion velocity, and individual lead status for day-to-day pipeline management.
 
 ## Measurable Business Impact
 
-- **Business logic lives entirely in versioned SQL**, auditable and testable independent of the dashboard code.
-- **Real-time KPI tracking**: total pipeline leads, overall conversion rate, single-day conversion record.
-- **Full lead-level traceability**: every lead is searchable, with converted leads highlighted and scores rendered as a heatmap. No lead is ever a black box.
+- **Centralized all business logic into a single, auditable analytics layer**, ensuring lead-scoring and conversion metrics stay consistent and independently verifiable.
+- **Delivered real-time pipeline visibility**, including total lead volume, overall conversion rate, and daily conversion performance.
+- **Enabled full lead-level traceability**, ensuring no prospect is lost or overlooked as it moves through the pipeline.
