@@ -5,16 +5,19 @@ import { getAllProjects } from "@/lib/projects";
 import Portfolio from "./components/Portfolio";
 
 const TECH_STACK = [
-  "DuckDB",
   "Python",
   "SQL",
-  "Streamlit",
+  "DuckDB",
   "XGBoost",
+  "Streamlit",
+  "Parquet",
   "FastAPI",
   "Next.js",
   "Docker",
   "Redpanda",
   "OR-Tools",
+  "Odoo ERP",
+  "Tableau",
 ];
 
 function hasAsset(filename: string): boolean {
@@ -43,23 +46,87 @@ function CodeIcon() {
   );
 }
 
-function MapPinIcon() {
+function BriefcaseIcon() {
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="text-accent">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-7.58 7-12a7 7 0 10-14 0c0 4.42 7 12 7 12z" />
-      <circle cx="12" cy="9" r="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="text-accent">
+      <rect x="3" y="7" width="18" height="13" rx="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18" />
     </svg>
   );
 }
 
-const CARD_CLASS =
-  "rounded-xl border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-slate-800";
+function GlobeIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="text-accent">
+      <circle cx="12" cy="12" r="9" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M3 12h18M12 3c2.5 2.5 3.75 6 3.75 9s-1.25 6.5-3.75 9c-2.5-2.5-3.75-6-3.75-9S9.5 5.5 12 3z"
+      />
+    </svg>
+  );
+}
+
+const TIMELINE_NODE_CLASS =
+  "absolute left-5 top-0 flex h-10 w-10 -translate-x-1/2 items-center justify-center overflow-hidden rounded-full border-2 border-slate-200 bg-white shadow-sm sm:left-6 sm:h-12 sm:w-12";
 
 export default function Home() {
   const projects = getAllProjects();
   const hasHeadshot = hasAsset("headshot.jpg");
   const hasStevensLogo = hasAsset("stevens-logo.png");
   const hasSvitLogo = hasAsset("svit-logo.png");
+
+  const timeline = [
+    {
+      period: "2025 – Present · MS in Business Analytics & AI",
+      title: "Graduate Student & BI&A Club Secretary @ Stevens Institute of Technology",
+      summary:
+        "Combining advanced statistical modeling with executive leadership to drive student-led analytics initiatives, maintaining a 3.904 GPA.",
+      icon: hasStevensLogo ? (
+        <Image
+          src="/stevens-logo.png"
+          alt="Stevens Institute of Technology"
+          width={48}
+          height={48}
+          className="h-7 w-7 object-contain sm:h-9 sm:w-9"
+        />
+      ) : (
+        <AcademicCapIcon />
+      ),
+    },
+    {
+      period: "2024 – 2025 · Business Strategy Analyst Intern",
+      title: "Strategy Analyst @ Uncanny Consulting Services LLP",
+      summary:
+        "Analyzed Odoo ERP operational data and executed agile unit testing to resolve cross-functional inefficiencies and drive process optimization.",
+      icon: <BriefcaseIcon />,
+    },
+    {
+      period: "2022 – 2024 · Senior Manager (Business Development & Global Volunteer)",
+      title: "Senior Manager @ AIESEC India",
+      summary:
+        "Led international sales and analytics initiatives, securing a 40% revenue increase and streamlining recruitment pipelines to boost team productivity by 65%.",
+      icon: <GlobeIcon />,
+    },
+    {
+      period: "2021 – 2025 · B.E. in Computer Engineering",
+      title: "Computer Engineering @ SVIT",
+      summary:
+        "Engineered a rigorous technical foundation in software architecture, ETL pipelines, and robust systems design, graduating with a 3.68 GPA.",
+      icon: hasSvitLogo ? (
+        <Image
+          src="/svit-logo.png"
+          alt="SVIT"
+          width={48}
+          height={48}
+          className="h-7 w-7 object-contain sm:h-9 sm:w-9"
+        />
+      ) : (
+        <CodeIcon />
+      ),
+    },
+  ];
 
   return (
     <>
@@ -122,99 +189,65 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="scroll-mt-16 border-b border-border px-6 py-24">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold tracking-tight">About</h2>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-flow-row-dense">
-            <div className={`${CARD_CLASS} md:col-span-2`}>
-              <h3 className="text-lg font-semibold tracking-tight">From Code to Strategy</h3>
-              <p className="mt-3 leading-relaxed text-slate-600">
-                My technical foundation started in pure computer engineering, building robust
-                systems and writing low-level code. However, I quickly realized that technology
-                must be anchored to measurable business outcomes. Today, I combine an
-                engineer&apos;s problem-solving precision with a strategist&apos;s focus on
-                operational impact.
-              </p>
-            </div>
-
-            <div className={CARD_CLASS}>
-              {hasStevensLogo ? (
-                <Image
-                  src="/stevens-logo.png"
-                  alt="Stevens Institute of Technology"
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 object-contain"
-                />
-              ) : (
-                <AcademicCapIcon />
-              )}
-              <h3 className="mt-4 text-base font-semibold">MS, Business Analytics &amp; AI</h3>
-              <p className="mt-1 text-sm text-slate-600">Stevens Institute of Technology</p>
-              <span className="mt-4 inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-accent">
-                4.000 Term GPA
+      <section id="about" className="scroll-mt-16 border-b border-border bg-white px-6 py-24">
+        <div className="mx-auto max-w-4xl">
+          {/* Section 1: The Creative Hook */}
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <span className="bg-gradient-to-r from-accent to-slate-500 bg-clip-text text-transparent">
+                From Code to Strategy
               </span>
-            </div>
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Engineering dictates <em className="font-semibold not-italic text-foreground">how</em> a
+              system is built; strategy dictates{" "}
+              <em className="font-semibold not-italic text-foreground">why</em>. My career has been
+              defined by executing both simultaneously. From managing 500-person events and driving
+              40% revenue growth at AIESEC while completing my Computer Engineering degree, to
+              currently pursuing my MS in Business Analytics alongside executive club
+              leadership—I thrive at the intersection of technical execution and operational
+              leadership.
+            </p>
+          </div>
 
-            <div className={CARD_CLASS}>
-              {hasSvitLogo ? (
-                <Image
-                  src="/svit-logo.png"
-                  alt="SVIT"
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 object-contain"
-                />
-              ) : (
-                <CodeIcon />
-              )}
-              <h3 className="mt-4 text-base font-semibold">BE, Computer Engineering</h3>
-              <p className="mt-1 text-sm text-slate-600">SVIT</p>
-              <span className="mt-4 inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-accent">
-                3.68 GPA
-              </span>
-            </div>
-
-            <div className={CARD_CLASS}>
-              <h3 className="text-base font-semibold">Leadership &amp; Strategy</h3>
-              <ul className="mt-4 space-y-3 text-sm">
-                <li>
-                  <p className="font-semibold text-foreground">Secretary</p>
-                  <p className="text-slate-600">BI&amp;A Club</p>
+          {/* Section 2: The Unified Vertical Timeline */}
+          <div className="relative mt-20">
+            <div
+              aria-hidden="true"
+              className="absolute left-5 top-1 bottom-1 w-0.5 bg-slate-200 sm:left-6"
+            />
+            <ol className="space-y-12">
+              {timeline.map((item) => (
+                <li key={item.title} className="relative pl-14 sm:pl-16">
+                  <span className={TIMELINE_NODE_CLASS}>{item.icon}</span>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                    {item.period}
+                  </p>
+                  <h3 className="mt-1 text-lg font-semibold tracking-tight text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
+                    {item.summary}
+                  </p>
                 </li>
-                <li>
-                  <p className="font-semibold text-foreground">Senior Manager</p>
-                  <p className="text-slate-600">AIESEC India</p>
-                </li>
-                <li>
-                  <p className="font-semibold text-foreground">Business Strategy Analyst</p>
-                  <p className="text-slate-600">Uncanny Consulting Services</p>
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ol>
+          </div>
 
-            <div className={`${CARD_CLASS} md:col-span-2`}>
-              <h3 className="text-base font-semibold">The Arsenal</h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {TECH_STACK.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-slate-600"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className={CARD_CLASS}>
-              <MapPinIcon />
-              <h3 className="mt-4 text-base font-semibold">Hoboken, NJ</h3>
-              <p className="mt-1 flex items-center gap-2 text-sm text-slate-600">
-                <span className="h-2 w-2 rounded-full bg-green-500" />
-                Open to new opportunities
-              </p>
+          {/* Section 3: The Compact Toolkit */}
+          <div className="mt-20 text-center">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-slate-500">
+              The Arsenal
+            </h3>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              {TECH_STACK.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-border px-3 py-1 text-xs font-medium text-slate-600 transition-all hover:bg-slate-100 hover:text-accent"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
         </div>
