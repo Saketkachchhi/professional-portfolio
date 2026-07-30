@@ -49,52 +49,47 @@ const ARSENAL = [
   {
     tool: "Python",
     application:
-      "Engineered end-to-end supply chain optimization pipelines and predictive machine learning models.",
+      "Engineered predictive machine learning models, out-of-core ETL pipelines, and automated CRM analytics to identify high-risk cohorts and optimize supply chains.",
   },
   {
     tool: "SQL",
     application:
-      "Built a robust SQL data management framework to track leads from initial contact to final conversion.",
+      "Built robust data management frameworks for B2B lead-scoring algorithms, tracking funnel metrics, and conducting complex window-function queries to isolate conversion drop-offs.",
   },
   {
-    tool: "DuckDB",
+    tool: "DuckDB & Parquet",
     application:
-      "Architected an out-of-core ETL pipeline to process 28 GB of subscription data, successfully overcoming hardware memory constraints.",
+      "Architected a memory-efficient, columnar ETL pipeline to process 28 GB of subscription data (~970k users), overcoming strict hardware constraints for high-volume analytics.",
   },
   {
     tool: "XGBoost",
     application:
-      "Developed a classifier achieving 0.9573 ROC-AUC to predict customer churn, employing advanced class-balancing techniques.",
+      "Developed a highly precise (0.9573 ROC-AUC) gradient-boosted classifier to predict customer churn, employing advanced class-balancing and SHAP values for behavioral driver interpretation.",
   },
   {
     tool: "Streamlit",
     application:
-      "Deployed live, interactive dashboards for retention ROI simulation and real-time lead tracking.",
+      "Deployed live, interactive dashboards to monitor KPI performance in real-time, visualizing retention ROI simulators and B2B conversion funnels for strategic planning.",
   },
   {
     tool: "Odoo ERP",
     application:
-      "Analyzed operational data to resolve inefficiencies and drive actionable process improvements.",
+      "Analyzed operational workflows for manufacturing and retail clients, integrating full-lifecycle ERP systems and driving actionable process optimizations.",
   },
   {
     tool: "Tableau",
     application:
-      "Leveraged data visualization to enhance stakeholder management and monitor KPI performance.",
-  },
-  {
-    tool: "Parquet",
-    application:
-      "Utilized columnar storage formats for high-speed, memory-efficient data querying in risk-scoring engines.",
+      "Leveraged advanced data visualization techniques to distill complex Medicare claims data into executive-ready dashboards, enhancing stakeholder management.",
   },
   {
     tool: "FastAPI & Next.js",
     application:
-      "Architected real-time, agentic web applications bridging complex backend models with clean frontend interfaces.",
+      "Architected real-time, agentic web applications bridging complex machine learning backends with clean, responsive frontend interfaces.",
   },
   {
     tool: "Docker & Redpanda",
     application:
-      "Containerized event-driven supply chain control towers streaming synthetic POS orders.",
+      "Containerized event-driven architectures and streaming data pipelines to simulate live point-of-sale orders for end-to-end supply chain control towers.",
   },
 ];
 
@@ -106,7 +101,6 @@ export default function About({
   hasSvitLogo: boolean;
 }) {
   const [expandedNode, setExpandedNode] = useState<number | null>(null);
-  const [activeTech, setActiveTech] = useState<string | null>(null);
 
   const timeline = [
     {
@@ -173,8 +167,6 @@ export default function About({
       ),
     },
   ];
-
-  const activeApplication = ARSENAL.find((item) => item.tool === activeTech)?.application;
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -257,41 +249,26 @@ export default function About({
         </ol>
       </div>
 
-      {/* Section 3: The Command Center Arsenal */}
+      {/* Section 3: The Arsenal — hover-reveal card grid */}
       <div className="mt-20">
         <h3 className="text-center text-sm font-semibold uppercase tracking-widest text-slate-500">
           The Arsenal
         </h3>
 
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
-          {ARSENAL.map((item) => {
-            const isActive = activeTech === item.tool;
-            return (
-              <button
-                key={item.tool}
-                type="button"
-                onClick={() => setActiveTech(item.tool)}
-                aria-pressed={isActive}
-                className={`rounded-full border px-3 py-2 text-center text-xs font-semibold transition-all ${
-                  isActive
-                    ? "border-accent bg-accent text-white shadow-sm"
-                    : "border-border bg-white text-slate-600 hover:bg-slate-100 hover:text-accent"
-                }`}
-              >
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ARSENAL.map((item) => (
+            <div
+              key={item.tool}
+              className="group rounded-xl border border-slate-200 bg-white p-6 text-center transition-all duration-300 hover:border-accent hover:shadow-md"
+            >
+              <h4 className="text-base font-semibold tracking-tight text-foreground">
                 {item.tool}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 min-h-[6.5rem] rounded-xl border border-border border-l-4 border-l-accent bg-slate-50 p-6">
-          <p
-            key={activeTech ?? "empty"}
-            className="animate-[fade-in_0.35s_ease-out] text-sm leading-relaxed text-slate-600"
-          >
-            {activeApplication ??
-              "Select a technology from the arsenal to view its strategic business application."}
-          </p>
+              </h4>
+              <div className="mt-3 max-h-40 overflow-hidden opacity-100 transition-all duration-300 ease-in-out md:mt-0 md:max-h-0 md:opacity-0 md:group-hover:mt-3 md:group-hover:max-h-40 md:group-hover:opacity-100">
+                <p className="text-sm leading-relaxed text-slate-600">{item.application}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
