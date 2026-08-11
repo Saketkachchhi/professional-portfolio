@@ -38,6 +38,12 @@ export default function Footer() {
             {EMAIL}
           </a>
           <a
+            href="tel:+17326896495"
+            className="font-medium text-slate-600 transition-colors hover:text-accent"
+          >
+            +1 (732) 689-6495
+          </a>
+          <a
             href={RESUME_URL}
             download="Saket_Kachchhi_Resume.pdf"
             target="_blank"

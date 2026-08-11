@@ -94,15 +94,23 @@ export default function Home() {
           <h2 className="text-3xl font-bold tracking-tight">Contact</h2>
           <p className="mt-3 text-slate-600">
             I am currently open to new opportunities in data analytics, operations, and
-            business strategy. Reach out via email or connect with me on LinkedIn to discuss
-            how we can work together.
+            business strategy. Reach out via email, connect with me on LinkedIn, or call me
+            directly to discuss how we can work together.
           </p>
-          <a
-            href="mailto:saketkachchhi@gmail.com"
-            className="mt-6 inline-flex items-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-sm transition-colors hover:bg-slate-800"
-          >
-            Email Me
-          </a>
+          <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <a
+              href="mailto:saketkachchhi@gmail.com"
+              className="inline-flex items-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-sm transition-colors hover:bg-slate-800"
+            >
+              Email Me
+            </a>
+            <a
+              href="tel:+17326896495"
+              className="inline-flex items-center rounded-md border border-border px-6 py-3 text-sm font-semibold text-accent transition-colors hover:bg-slate-50"
+            >
+              Call: +1 (732) 689-6495
+            </a>
+          </div>
         </div>
       </section>
     </>

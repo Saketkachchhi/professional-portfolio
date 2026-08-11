@@ -172,20 +172,21 @@ export default function About({
     <div className="mx-auto max-w-4xl">
       {/* Section 1: The Creative Hook */}
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-          <span className="bg-gradient-to-r from-accent to-slate-500 bg-clip-text text-transparent">
-            From Code to Strategy
-          </span>
+        <h2 className="text-4xl font-extrabold tracking-tight text-accent sm:text-5xl">
+          Hi, I&apos;m Saket.
         </h2>
-        <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
-          Engineering dictates <em className="font-semibold not-italic text-foreground">how</em> a
-          system is built; strategy dictates{" "}
-          <em className="font-semibold not-italic text-foreground">why</em>. My career has been
-          defined by executing both simultaneously. From managing 500-person events and driving
-          40% revenue growth at AIESEC while completing my Computer Engineering degree, to
-          currently pursuing my MS in Business Analytics alongside executive club
-          leadership—I thrive at the intersection of technical execution and operational
-          leadership.
+        <p className="mt-6 text-lg leading-relaxed text-slate-700">
+          I am a Data and Business Strategy Analyst based in Hoboken, NJ. My technical foundation
+          began in computer engineering, where I learned to architect robust systems from the
+          ground up. However, I quickly realized that building a system is only half the
+          equation—the real impact comes from aligning data with strategic business outcomes.
+        </p>
+        <p className="mt-4 text-lg leading-relaxed text-slate-700">
+          Whether I am optimizing ERP workflows, driving 40% revenue growth for global
+          non-profits, or engineering machine learning pipelines, my focus remains the same:
+          turning complex operational bottlenecks into measurable ROI. Currently pursuing my MS
+          in Business Analytics and AI at Stevens Institute of Technology, I thrive at the exact
+          intersection of technical execution and executive leadership.
         </p>
       </div>
 
