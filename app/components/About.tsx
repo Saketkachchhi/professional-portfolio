@@ -107,10 +107,10 @@ export default function About({
       period: "2025 – Present · MS in Business Analytics & AI",
       title: "Graduate Student & BI&A Club Secretary @ Stevens Institute of Technology",
       summary:
-        "Combining advanced statistical modeling with executive leadership to drive student-led analytics initiatives, maintaining a 3.904 GPA.",
+        "Pairing rigorous statistical modeling with hands-on club leadership, while keeping a 3.904 GPA along the way.",
       details: [
-        "Serving as Secretary for the BI&A Club, driving student-led analytics initiatives.",
-        "Completing advanced coursework in experimental design and machine learning.",
+        "Serving as Secretary for the BI&A Club, helping drive student-led analytics initiatives.",
+        "Mastered healthcare analytics frameworks, serving as Project Lead for a 5-person team to build a predictive commercial strategy model recognized as the best project of the semester.",
       ],
       icon: hasStevensLogo ? (
         <Image
@@ -125,13 +125,32 @@ export default function About({
       ),
     },
     {
+      period: "May 2026 – Present",
+      title: "Graduate Assistant @ International Student and Scholar Services (ISSS)",
+      summary:
+        "Streamlining department operations and managing complex student data workflows at Stevens Institute of Technology.",
+      details: [
+        "Driving operational efficiency by analyzing, organizing, and reporting on large volumes of international student compliance data.",
+        "Collaborating cross-functionally to improve stakeholder communication and streamline administrative onboarding pipelines.",
+      ],
+      icon: (
+        <Image
+          src="/isss-logo.png"
+          alt="International Student and Scholar Services"
+          width={48}
+          height={48}
+          className="h-7 w-7 rounded-full object-contain sm:h-9 sm:w-9"
+        />
+      ),
+    },
+    {
       period: "2024 – 2025 · Business Strategy Analyst Intern",
       title: "Strategy Analyst @ Uncanny Consulting Services LLP",
       summary:
-        "Analyzed Odoo ERP operational data and executed agile unit testing to resolve cross-functional inefficiencies and drive process optimization.",
+        "Dug into Odoo ERP data and ran agile testing cycles to untangle cross-functional inefficiencies and keep processes moving smoothly.",
       details: [
-        "Integrated ERP systems for manufacturing, retail, and education clients, supporting the full deployment lifecycle from requirements gathering to optimization.",
-        "Conducted unit testing and bug tracking within agile, cross-functional teams to ensure high-quality software releases.",
+        "Partnered with manufacturing, retail, and education clients to integrate ERP systems, supporting the full deployment lifecycle from requirements gathering through optimization.",
+        "Ran unit testing and bug tracking inside agile, cross-functional teams to keep every software release high quality.",
       ],
       icon: <BriefcaseIcon />,
     },
@@ -139,10 +158,10 @@ export default function About({
       period: "2022 – 2024 · Senior Manager (Business Development & Global Volunteer)",
       title: "Senior Manager @ AIESEC India",
       summary:
-        "Led international sales and analytics initiatives, securing a 40% revenue increase and streamlining recruitment pipelines to boost team productivity by 65%.",
+        "Led international sales and analytics initiatives that grew revenue by 40% and reshaped our recruitment pipeline to boost team productivity by 65%.",
       details: [
-        "Implemented analytics-driven CRM and lead-tracking solutions to improve KPI monitoring and reporting accuracy.",
-        "Managed the organization's largest event in the last 5 years with 500+ participants.",
+        "Rolled out analytics-driven CRM and lead-tracking tools that sharpened KPI monitoring and reporting accuracy.",
+        "Managed the organization's largest event in five years, bringing together 500+ participants.",
       ],
       icon: <GlobeIcon />,
     },
@@ -150,9 +169,9 @@ export default function About({
       period: "2021 – 2025 · B.E. in Computer Engineering",
       title: "Computer Engineering @ SVIT",
       summary:
-        "Engineered a rigorous technical foundation in software architecture, ETL pipelines, and robust systems design, graduating with a 3.68 GPA.",
+        "Built a solid technical foundation in software architecture, ETL pipelines, and systems design, graduating with a 3.68 GPA.",
       details: [
-        "Built foundational understanding of software architecture, relational databases, and core computing systems.",
+        "Built a hands-on foundation in software architecture, relational databases, and core computing systems.",
       ],
       icon: hasSvitLogo ? (
         <Image
@@ -176,17 +195,17 @@ export default function About({
           Hi, I&apos;m Saket.
         </h2>
         <p className="mt-6 text-lg leading-relaxed text-slate-700">
-          I am a Data and Business Strategy Analyst based in Hoboken, NJ. My technical foundation
-          began in computer engineering, where I learned to architect robust systems from the
-          ground up. However, I quickly realized that building a system is only half the
-          equation—the real impact comes from aligning data with strategic business outcomes.
+          I&apos;m a Data and Business Strategy Analyst based in Hoboken, NJ. My path started in
+          computer engineering, where I learned to build robust systems from the ground up. But I
+          quickly discovered that writing the code is only half the story—the part I love most is
+          connecting that system to a real business outcome.
         </p>
         <p className="mt-4 text-lg leading-relaxed text-slate-700">
-          Whether I am optimizing ERP workflows, driving 40% revenue growth for global
-          non-profits, or engineering machine learning pipelines, my focus remains the same:
-          turning complex operational bottlenecks into measurable ROI. Currently pursuing my MS
-          in Business Analytics and AI at Stevens Institute of Technology, I thrive at the exact
-          intersection of technical execution and executive leadership.
+          These days that means optimizing ERP workflows, helping global non-profits grow revenue
+          by 40%, or building machine learning pipelines—different problems, same instinct: turn
+          a messy operational bottleneck into measurable ROI. I&apos;m currently pursuing my MS in
+          Business Analytics and AI at Stevens Institute of Technology, and I&apos;m most at home
+          right at the intersection of hands-on technical work and executive-level strategy.
         </p>
       </div>
 
