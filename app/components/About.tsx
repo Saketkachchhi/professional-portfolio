@@ -57,6 +57,11 @@ const ARSENAL = [
       "Built robust data management frameworks for B2B lead-scoring algorithms, tracking funnel metrics, and conducting complex window-function queries to isolate conversion drop-offs.",
   },
   {
+    tool: "Microsoft Excel",
+    application:
+      "Modeled complex financial scenarios and built pivot-table-driven KPI trackers to support ERP process audits and B2B revenue forecasting.",
+  },
+  {
     tool: "DuckDB & Parquet",
     application:
       "Architected a memory-efficient, columnar ETL pipeline to process 28 GB of subscription data (~970k users), overcoming strict hardware constraints for high-volume analytics.",
@@ -80,6 +85,16 @@ const ARSENAL = [
     tool: "Tableau",
     application:
       "Leveraged advanced data visualization techniques to distill complex Medicare claims data into executive-ready dashboards, enhancing stakeholder management.",
+  },
+  {
+    tool: "Power BI",
+    application:
+      "Built interactive Power BI dashboards to track KPI performance and surface real-time insights, enabling self-service reporting for non-technical business stakeholders.",
+  },
+  {
+    tool: "PowerPoint",
+    application:
+      "Designed executive-ready presentations and stakeholder decks, translating dense technical findings into clear, persuasive business narratives for leadership audiences.",
   },
   {
     tool: "FastAPI & Next.js",
